@@ -1,25 +1,32 @@
-# Hi! I'm Oliver (Xianyu Yuan) 👋
+# Hi, I'm Xianyu (Oliver) Yuan 👋
 
-M.S. student in Security Informatics at **Johns Hopkins University** (ISI) · B.S. in Computer Science, **Case Western Reserve University**
+M.S. in Security Informatics, **Johns Hopkins University** (ISI, Dec 2026) · B.S. in Computer Science, **Case Western Reserve University** (2025)
 
-## What I Work On 🔬
+I want to make AI and decentralized systems trustworthy by turning their security, privacy and accountability requirements into guarantees that can be checked, while keeping those systems practical.
 
-### 🤖 AI Security — making LLM systems trustworthy when their outputs drive real decisions
-I'm interested in what happens when LLMs are put in charge of high-stakes judgments: where they fail, how to contain those failures, and how to verify them honestly. My view is that an LLM should reason inside hard boundaries, not hold the final say. Its claims should be checked against ground truth rather than against another model's opinion.
+🎓 Applying to CS PhD programs for Fall 2027.
 
-### 📈 NQ100 Market-Analysis System — built solo, running live
-A hybrid Python–LLM system for intraday futures analysis that applies these ideas in production.
-- **Containment architecture**: a deterministic Python engine performs all quantitative computation (key levels, market structure, anomaly signals), the LLM is confined to structured reasoning through a multi-round prompt chain, and programmatic hard overrides enforce every safety-critical constraint
-- **Failure-driven iteration**: 4+ major versions, each driven by failure cases found in live evaluation
-- **Honest evaluation**: every claim is checked against objective forward prices with day-clustered bootstrap and permutation tests (Westfall–Young maxT). LLM judges serve as an independent cross-check, never as ground truth. One result: the classifier's *state* calls carry real signal and its *direction* calls do not, so the direction layer was demoted rather than tuned
-- Live real-time dashboard; now trading micro futures (MNQ, MES, MGC, …)
+## Research 🔬
 
-### ⛓️ Blockchain Security — transaction ordering and MEV
-- **Ordering auctions on Arbitrum TimeBoost**: what public auction data does and doesn't establish about revenue and concentration, and the limits of in-protocol fixes (advised by Prof. Matthew Green)
-- **MEV detection on Layer 2**: which L1 detection heuristics carry over to rollups, and why some fail structurally
+### ⛓️ Blockchain Security: Transaction Ordering and MEV
+- **Ordering auctions on Arbitrum TimeBoost**: I reconcile the public bid archive with on-chain settlement. Read on its own, the archive misstates sales, revenue and bidding structure. I also look at how far in-protocol fixes can go. (with Qinan Sun; advised by Prof. Matthew Green)
+- **MEV detection on Layer 2**: which L1 detection heuristics still work on rollups. Cyclic-arbitrage detection carries over. Sandwich detection fails structurally under private mempools and FCFS sequencing.
+
+### 🤖 AI Security: LLMs in High-Stakes Decisions
+When an LLM's output drives a real decision, I want to know where it fails, how to contain the failure, and how to check it honestly. In my view the LLM should reason inside hard boundaries and should not have the final say. Its claims should be checked against ground truth, not against another model's opinion.
+
+**NQ100 Market-Analysis System** (built solo, running live) puts these ideas into practice:
+- **Containment architecture**: a deterministic Python engine does all quantitative work (key levels, market structure, anomaly signals). The LLM only does structured reasoning through a multi-round prompt chain, and hard-coded overrides enforce every safety-critical constraint.
+- **Failure-driven iteration**: 4+ major versions, each one prompted by failures found in live evaluation.
+- **Honest evaluation**: claims are tested against realized forward prices with day-clustered bootstrap and permutation tests (Westfall–Young maxT). LLM judges are only an independent cross-check, never ground truth. One finding: the classifier's *state* calls carry real signal but its *direction* calls do not, so I demoted the direction layer instead of tuning it.
 
 ### 📰 LLMs as Measurement Instruments
-Using LLMs to turn news into structured, auditable signals, such as a policy shock index from 90k+ headlines, and testing their effect on commodity and equity markets (with Prof. Wenwen Zhang, Sun Yat-sen University).
+I use LLMs to turn news into structured, auditable signals and test how those signals move markets. One example is a trade-policy shock index built from 90k+ headlines, with a human-audit protocol. (with Prof. Wenwen Zhang, Sun Yat-sen University)
+
+## Papers 📄
+- **Bids Are Not Outcomes: Revenue and Concentration in TimeBoost Express-Lane Auctions.** X. Yuan, Q. Sun. *Manuscript, preprint forthcoming.*
+- **Trade-policy shocks and oil volatility (TPSI).** W. Zhang, X. Yuan, et al. *Under review.*
+- **MEV detection under shifting L2 infrastructure.** X. Yuan, K. Du, Q. Sun. *Manuscript.*
 
 ## Tech Stack 💻
 
@@ -31,7 +38,7 @@ Using LLMs to turn news into structured, auditable signals, such as a policy sho
 ![Ethereum](https://img.shields.io/badge/Ethereum-3C3C3D?style=for-the-badge&logo=ethereum&logoColor=white)
 ![Dune](https://img.shields.io/badge/Dune_Analytics-F4603E?style=for-the-badge&logoColor=white)
 
-## Connect With Me 📫
+## Connect 📫
 
 Open to research conversations and collaborations.
 
